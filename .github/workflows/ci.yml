@@ -1,0 +1,47 @@
+name: CI - Retrain Model with MLflow Project
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "MLProject/**"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+env:
+  CSV_URL: "MLProject/diabetes_preprocessing/train_preprocessed.csv"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12.7"
+
+      - name: Check Env
+        run: |
+          echo "Python   : $(python --version)"
+          echo "Pip      : $(pip --version)"
+          echo "Workdir  : $(pwd)"
+          echo "Dataset  : $CSV_URL"
+          ls -R MLProject
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install mlflow==2.19.0 scikit-learn==1.10.0 pandas==2.3.3 numpy==2.5.5
+
+      - name: Run mlflow project
+        run: |
+          mlflow run MLProject --env-manager=local
+
+      - name: Get latest MLflow run_id
+        run: |
+          RUN_ID=$(python -c "import mlflow; r = mlflow.search_runs(experiment_ids=['0'], order_by=['start_time DESC'], max_results=1); print(r.iloc[0]['run_id'])")
+          echo "RUN_ID=$RUN_ID" >> $GITHUB_ENV
+          echo "Latest run_id: $RUN_ID"
