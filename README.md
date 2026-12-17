@@ -1,5 +1,7 @@
 # Workflow CI - Diabetes Classification
 
+[![CI](https://github.com/fauzan-arift/Workflow-CI/actions/workflows/ci.yml/badge.svg)](https://github.com/fauzan-arift/Workflow-CI/actions/workflows/ci.yml)
+
 Automatic model retraining with **MLflow Project** and **GitHub Actions**.
 
 ## Structure
@@ -13,7 +15,7 @@ Automatic model retraining with **MLflow Project** and **GitHub Actions**.
 ```
 
 ## CI flow
-The workflow runs on every push to `main` (when `MLProject/` or the workflow changes), or manually via *Run workflow*.
+The workflow runs on every push to `main`, or manually via *Run workflow*.
 1. Set up Python 3.12.7
 2. Install dependencies
 3. `mlflow run MLProject --env-manager=local`

@@ -3,9 +3,6 @@ name: CI - Retrain Model with MLflow Project
 on:
   push:
     branches: [main]
-    paths:
-      - "MLProject/**"
-      - ".github/workflows/**"
   workflow_dispatch:
 
 env:
